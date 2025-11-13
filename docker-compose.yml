@@ -1,0 +1,21 @@
+version: "3"
+
+services:
+
+  neo:
+    image: neo4j:5
+    ports:
+      - 127.0.0.1:7474:7474
+      - 127.0.0.1:7687:7687
+    volumes:
+      - neo4j-data-v18:/data
+    environment:
+      - NEO4J_dbms_default__listen__address=0.0.0.0
+#      - NEO4J_dbms_default__advertised__address=app3.informatik.fh-nuernberg.de
+#      - NEO4J_dbms_connector_bolt_advertised__address=:443
+      - NEO4J_dbms_memory_heap_initial__size=2G
+      - NEO4J_dbms_memory_heap_max__size=4G
+      - NEO4J_AUTH=none
+
+volumes:
+  neo4j-data-v18:
